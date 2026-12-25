@@ -1,9 +1,10 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        s = s.lower()
-        s = "".join(char for char in s if char.isalnum())
+        s = "".join(c for c in s.lower() if c.isalnum())
+
+        j = -1
         for i in range(len(s)//2):
-            j = len(s) - 1 - i
             if s[i] != s[j]:
                 return False
+            j -= 1
         return True
